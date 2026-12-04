@@ -1,0 +1,170 @@
+---
+import FotoMobil from './FotoMobil.astro';
+import { usaha, mobil, KELAS, LABEL_KELAS } from '../data';
+import { rupiahRingkas } from '../lib/format';
+import { pesanUmum, tautanWhatsApp } from '../lib/whatsapp';
+
+// Satu wakil per kelas, dalam urutan kelas yang tetap.
+const wakil = KELAS.flatMap((k) => mobil.filter((m) => m.kelas === k && m.wakilHero));
+const pertama = wakil[0]!;
+
+const sorotan = (m: (typeof wakil)[number]) => [
+  ...(m.sorotan ?? [
+    { label: 'Kursi', nilai: String(m.kursi) },
+    { label: 'Transmisi', nilai: m.transmisi },
+  ]),
+  { label: 'Mulai dari', nilai: `${rupiahRingkas(m.hargaPerHari)}/hari` },
+];
+const waUmum = tautanWhatsApp(usaha.whatsapp, pesanUmum(usaha.nama));
+---
+
+<section id="beranda" class="wadah pt-28 lg:pt-32" data-hero>
+  <div class="relative lg:min-h-[35rem]">
+    <div class="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+      <h1
+        class="font-judul text-[clamp(3rem,1.2rem+8.2vw,7.25rem)] leading-[0.98] font-medium tracking-[-0.01em] text-balance"
+        data-muncul
+      >
+        Mobil Terbaik untuk<br class="hidden lg:block" /> Setiap Perjalanan.
+      </h1>
+      <p
+        class="kartu flex max-w-[17rem] items-start gap-3 !rounded-2xl px-4 py-3 text-sm leading-snug text-redup lg:mt-4"
+        data-muncul
+      >
+        <span class="mt-1 size-2.5 shrink-0 rounded-full bg-lime shadow-[0_0_12px_2px_rgb(208_242_79/0.6)]"></span>
+        {usaha.janji}
+      </p>
+    </div>
+
+    <div class="relative z-10 mt-8 lg:mt-10" data-muncul>
+      <p class="mb-2.5 text-xs font-medium text-redup" id="label-kelas">Pilih kelas</p>
+      <div
+        class="kartu inline-flex max-w-full flex-wrap gap-1 !rounded-[1.75rem] p-1.5"
+        role="group"
+        aria-labelledby="label-kelas"
+      >
+        {
+          wakil.map((m, i) => (
+            <button
+              type="button"
+              class="pil max-sm:!px-3"
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-kelas={m.kelas}
+              data-label={LABEL_KELAS[m.kelas]}
+              data-sorotan={JSON.stringify(sorotan(m))}
+            >
+              {LABEL_KELAS[m.kelas]}
+            </button>
+          ))
+        }
+      </div>
+
+      <dl class="mt-6 flex gap-7 sm:gap-10" aria-live="polite">
+        {
+          sorotan(pertama).map((s) => (
+            <div>
+              <dt class="text-xs text-redup" data-sorotan-label>
+                {s.label}
+              </dt>
+              <dd class="font-judul mt-1 text-2xl font-medium sm:text-[1.75rem]" data-sorotan-nilai>
+                {s.nilai}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div
+      class="panggung-mobil relative mt-6 aspect-[16/9] w-full lg:absolute lg:right-[-1%] lg:bottom-[-3.5rem] lg:z-20 lg:mt-0 lg:w-[60%]"
+    >
+      {
+        wakil.map((m, i) => (
+          <figure class="absolute inset-0" data-mobil-kelas={m.kelas} data-aktif={i === 0 ? '' : undefined}>
+            <FotoMobil
+              foto={m.foto}
+              alt={`${m.merek} ${m.nama}`}
+              sizes="(min-width: 64rem) 54rem, 100vw"
+              widths={[480, 768, 1080, 1440]}
+              utama={i === 0}
+              class="h-full w-full"
+            />
+            <figcaption class="sr-only">
+              {m.merek} {m.nama}, {m.jenis}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+
+  <form
+    class="kartu relative z-10 mt-4 p-4 sm:p-5 lg:mt-0"
+    data-permintaan
+    data-usaha={usaha.nama}
+    data-whatsapp={usaha.whatsapp}
+    data-muncul
+  >
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <fieldset class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <legend class="sr-only">Layanan</legend>
+        <span class="text-sm font-semibold" aria-hidden="true">Layanan:</span>
+        <div class="flex gap-1 rounded-full border border-garis p-1">
+          {
+            ['Dengan sopir', 'Lepas kunci'].map((l, i) => (
+              <label class="cursor-pointer">
+                <input type="radio" name="layanan" value={l} checked={i === 1} class="peer sr-only" />
+                <span class="block rounded-full px-3.5 py-1.5 text-sm whitespace-nowrap font-semibold text-redup transition-colors peer-checked:bg-lime peer-checked:text-tinta peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lime">
+                  {l}
+                </span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <label class="flex cursor-pointer items-center gap-3 text-sm font-semibold">
+        Kembali di lokasi yang sama
+        <input type="checkbox" name="lokasiSama" class="peer sr-only" />
+        <span
+          class="relative h-6 w-11 rounded-full border border-garis bg-dasar transition-colors peer-checked:bg-lime/25 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lime after:absolute after:top-1/2 after:left-1 after:size-4 after:-translate-y-1/2 after:rounded-full after:bg-redup after:transition-all peer-checked:after:left-6 peer-checked:after:bg-lime"
+          aria-hidden="true"
+        >
+        </span>
+      </label>
+    </div>
+
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_auto] lg:items-end">
+      <label class="block">
+        <span class="mb-1.5 block text-xs font-semibold">Lokasi ambil</span>
+        <select name="lokasiAmbil" class="isian">
+          <option value="">Pilih lokasi</option>
+          {usaha.lokasi.map((l) => <option>{l}</option>)}
+        </select>
+      </label>
+      <label class="block" data-kolom-kembali>
+        <span class="mb-1.5 block text-xs font-semibold">Lokasi kembali</span>
+        <select name="lokasiKembali" class="isian">
+          <option value="">Pilih lokasi</option>
+          {usaha.lokasi.map((l) => <option>{l}</option>)}
+        </select>
+      </label>
+      <label class="block">
+        <span class="mb-1.5 block text-xs font-semibold">Tanggal ambil</span>
+        <input type="date" name="tanggalAmbil" class="isian" />
+      </label>
+      <label class="block">
+        <span class="mb-1.5 block text-xs font-semibold">Tanggal kembali</span>
+        <input type="date" name="tanggalKembali" class="isian" />
+      </label>
+      <a
+        href={waUmum}
+        target="_blank"
+        rel="noopener"
+        class="tombol tombol-lime !min-h-[2.875rem] sm:col-span-2 lg:col-span-1"
+        data-kirim
+      >
+        Pesan sekarang
+      </a>
+    </div>
+  </form>
+</section>

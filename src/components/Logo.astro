@@ -1,0 +1,11 @@
+---
+import { usaha } from '../data';
+---
+
+<a href="#beranda" class="inline-flex items-center gap-2.5" aria-label={`${usaha.nama}, ke atas halaman`}>
+  <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+    <circle cx="11" cy="11" r="9.5" fill="none" stroke="var(--color-teks)" stroke-width="2"></circle>
+    <circle cx="11" cy="11" r="4" fill="var(--color-lime)"></circle>
+  </svg>
+  <span class="font-judul text-xl font-semibold tracking-[0.18em] uppercase">{usaha.nama}</span>
+</a>

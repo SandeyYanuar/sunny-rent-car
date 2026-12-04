@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+import { usaha, promo } from '../data';
+import { pesanUmum, tautanWhatsApp } from '../lib/whatsapp';
+
+const tautan = [
+  { href: '#armada', teks: 'Armada' },
+  ...(promo.length ? [{ href: '#promo', teks: 'Promo' }] : []),
+  { href: '#cara-sewa', teks: 'Cara Sewa' },
+  { href: '#tentang', teks: 'Tentang' },
+];
+const wa = tautanWhatsApp(usaha.whatsapp, pesanUmum(usaha.nama));
+---
+
+<header class="fixed inset-x-0 top-0 z-50 pt-3">
+  <div class="wadah">
+    <nav
+      aria-label="Utama"
+      class="kartu flex items-center justify-between gap-4 !rounded-full bg-permukaan/80 py-2 pr-2 pl-5 backdrop-blur-xl"
+    >
+      <Logo />
+      <ul class="hidden items-center gap-1 md:flex" data-nav>
+        {
+          tautan.map((t) => (
+            <li>
+              <a
+                href={t.href}
+                class="rounded-full px-4 py-2 text-sm font-medium text-redup transition-colors hover:text-teks aria-[current=true]:bg-white/8 aria-[current=true]:text-teks"
+              >
+                {t.teks}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="flex items-center gap-2">
+        <a href={wa} target="_blank" rel="noopener" class="tombol tombol-lime !min-h-10 !px-5 !text-sm">Reservasi</a>
+        <button
+          type="button"
+          class="tombol tombol-garis !min-h-10 !w-10 !p-0 md:!hidden"
+          aria-expanded="false"
+          aria-controls="menu-hp"
+          data-buka-menu
+        >
+          <span class="sr-only">Buka menu</span>
+          <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
+            <path d="M1 1h16M1 6h16M1 11h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <ul id="menu-hp" class="kartu mt-2 hidden flex-col gap-1 bg-permukaan/95 p-3 backdrop-blur-xl md:!hidden" data-nav>
+      {
+        tautan.map((t) => (
+          <li>
+            <a href={t.href} class="block rounded-2xl px-4 py-3 text-base font-medium hover:bg-white/6">
+              {t.teks}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>

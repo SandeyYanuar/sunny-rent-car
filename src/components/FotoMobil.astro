@@ -1,0 +1,55 @@
+---
+// Foto mobil dalam bingkai berukuran tetap, rata bawah, dengan bayangan lembut.
+// Bila file fotonya belum ada, tampil siluet pengganti agar halaman tetap rapi.
+import { Image } from 'astro:assets';
+import { fotoMobil } from '../lib/foto';
+
+interface Props {
+  foto: string;
+  alt: string;
+  sizes: string;
+  widths?: number[];
+  utama?: boolean;
+  class?: string;
+}
+const { foto, alt, sizes, widths = [320, 480, 640, 960], utama = false, class: kelas = '' } = Astro.props;
+const sumber = fotoMobil(foto);
+---
+
+<div class={kelas}>
+ <div class="relative h-full w-full">
+  <div
+    class="absolute inset-x-[8%] bottom-[3%] h-[14%] rounded-[50%] bg-black/70 blur-xl"
+    aria-hidden="true"
+  >
+  </div>
+  {
+    sumber ? (
+      <Image
+        src={sumber}
+        alt={alt}
+        widths={widths}
+        sizes={sizes}
+        loading={utama ? 'eager' : 'lazy'}
+        fetchpriority={utama ? 'high' : 'auto'}
+        class="relative h-full w-full object-contain object-bottom"
+      />
+    ) : (
+      <svg viewBox="0 0 640 300" role="img" aria-label={alt} class="relative h-full w-full">
+        <path
+          d="M40 222c0-30 14-46 44-52l66-12c30-36 74-58 132-58h82c52 0 92 20 126 54l78 16c26 6 36 22 36 46v14c0 8-6 14-14 14h-34a52 52 0 0 0-104 0H232a52 52 0 0 0-104 0H58c-10 0-18-8-18-18z"
+          fill="#1e231b"
+          stroke="rgb(255 255 255 / 0.14)"
+          stroke-width="2"
+        />
+        <path d="M176 152c26-26 60-40 104-40h36v40zM332 112h36c38 0 68 14 94 40H332z" fill="#0d100b" />
+        <circle cx="180" cy="244" r="40" fill="#0d100b" stroke="rgb(255 255 255 / 0.18)" stroke-width="2" />
+        <circle cx="504" cy="244" r="40" fill="#0d100b" stroke="rgb(255 255 255 / 0.18)" stroke-width="2" />
+        <circle cx="180" cy="244" r="15" fill="#262b22" />
+        <circle cx="504" cy="244" r="15" fill="#262b22" />
+        <rect x="560" y="176" width="34" height="10" rx="5" fill="var(--color-lime)" opacity="0.8" />
+      </svg>
+    )
+  }
+ </div>
+</div>

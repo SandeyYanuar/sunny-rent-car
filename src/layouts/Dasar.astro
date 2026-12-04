@@ -1,0 +1,72 @@
+---
+import '@fontsource/oswald/latin-500.css';
+import '@fontsource/oswald/latin-600.css';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import { usaha, mobil } from '../data';
+
+interface Props {
+  judul: string;
+  deskripsi: string;
+}
+const { judul, deskripsi } = Astro.props;
+const kanonik = new URL(Astro.url.pathname, Astro.site).href;
+const gambarBagi = new URL('/og.jpg', Astro.site).href;
+const termurah = Math.min(...mobil.map((m) => m.hargaPerHari));
+const termahal = Math.max(...mobil.map((m) => m.hargaPerHari));
+
+const dataUsaha = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRental',
+  name: `${usaha.nama} Rental Mobil`,
+  description: deskripsi,
+  url: kanonik,
+  image: gambarBagi,
+  telephone: `+${usaha.whatsapp}`,
+  priceRange: `Rp${termurah}–Rp${termahal} per hari`,
+  areaServed: { '@type': 'City', name: usaha.kota },
+  address: {
+    '@type': 'PostalAddress',
+    ...(usaha.alamat ? { streetAddress: usaha.alamat } : {}),
+    addressLocality: usaha.kota,
+    addressCountry: 'ID',
+  },
+  ...(usaha.instagram ? { sameAs: [`https://www.instagram.com/${usaha.instagram}/`] } : {}),
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judul}</title>
+    <meta name="description" content={deskripsi} />
+    <link rel="canonical" href={kanonik} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0a0c09" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={usaha.nama} />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={gambarBagi} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(dataUsaha)} />
+  </head>
+  <body>
+    <a
+      href="#isi"
+      class="tombol tombol-lime fixed top-3 left-3 z-[100] -translate-y-20 focus-visible:translate-y-0"
+    >
+      Langsung ke isi
+    </a>
+    <slot />
+  </body>
+</html>
