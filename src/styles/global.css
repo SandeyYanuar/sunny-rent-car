@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-dasar: #0a0c09;
+  --color-permukaan: #131611;
+  --color-permukaan-2: #1b1f18;
+  --color-garis: rgb(255 255 255 / 0.09);
+  --color-teks: #f3f2ea;
+  --color-redup: #a3a89b;
+  --color-lime: #d0f24f;
+  --color-tinta: #11150a;
+
+  --font-judul: 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-kartu: 1.5rem;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background: var(--color-dasar);
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-teks);
+    background:
+      radial-gradient(60rem 36rem at 78% 22rem, rgb(208 242 79 / 0.07), transparent 70%),
+      radial-gradient(50rem 30rem at 0% 0%, rgb(120 150 90 / 0.08), transparent 70%),
+      var(--color-dasar);
+    background-repeat: no-repeat;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-tinta);
+  }
+}
+
+@layer components {
+  .wadah {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .wadah {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .kartu {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01)), var(--color-permukaan);
+    border: 1px solid var(--color-garis);
+    border-radius: var(--radius-kartu);
+  }
+
+  .tombol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.375rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .tombol-lime {
+    background: var(--color-lime);
+    color: var(--color-tinta);
+    box-shadow: 0 0 0 0 rgb(208 242 79 / 0);
+  }
+  .tombol-lime:hover {
+    background: #dcf96a;
+    box-shadow: 0 0.5rem 2rem -0.5rem rgb(208 242 79 / 0.55);
+    transform: translateY(-1px);
+  }
+  .tombol-garis {
+    border: 1px solid var(--color-garis);
+    color: var(--color-teks);
+  }
+  .tombol-garis:hover {
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  .judul-bagian {
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .pil {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-redup);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .pil:hover {
+    color: var(--color-teks);
+  }
+  .pil[aria-pressed='true'] {
+    background: var(--color-lime);
+    color: var(--color-tinta);
+  }
+  .pil-garis[aria-pressed='true'] {
+    background: rgb(208 242 79 / 0.08);
+    color: var(--color-teks);
+    border-color: rgb(208 242 79 / 0.7);
+  }
+
+  .isian {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.875rem;
+    background: var(--color-dasar);
+    border: 1px solid var(--color-garis);
+    color: var(--color-teks);
+    font-size: 0.9375rem;
+    transition: border-color 0.2s ease;
+  }
+  .isian:hover,
+  .isian:focus {
+    border-color: rgb(208 242 79 / 0.6);
+  }
+  select.isian {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%23a3a89b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+  }
+
+  .angkat {
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+  @media (hover: hover) {
+    .angkat:hover {
+      transform: translateY(-4px);
+      border-color: rgb(208 242 79 / 0.35);
+    }
+  }
+}
+
+/* Muncul saat masuk layar. Hanya berlaku bila JavaScript jalan (kelas .js). */
+.js [data-muncul] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
+/* Pergantian mobil di hero */
+.panggung-mobil > figure {
+  opacity: 0;
+  transform: translateX(3rem) scale(0.98);
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.panggung-mobil > figure[data-aktif] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Kartu langkah menyala saat garis progres mencapainya */
+.langkah {
+  opacity: 0.38;
+  transition:
+    opacity 0.5s ease,
+    border-color 0.5s ease;
+}
+.langkah[data-nyala] {
+  opacity: 1;
+  border-color: rgb(208 242 79 / 0.45);
+}
+html:not(.js) .langkah {
+  opacity: 1;
+}
+
+.geser {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.geser::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-muncul] {
+    opacity: 1;
+    transform: none;
+  }
+  .langkah {
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
