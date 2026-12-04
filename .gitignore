@@ -9,3 +9,6 @@ docs/superpowers/specs/referensi/
 
 # Cloudflare
 .wrangler/
+
+# Alat bantu AI lokal
+.claude/
