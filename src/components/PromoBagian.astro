@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { usaha, promo } from '../data';
+import { fotoSuasana } from '../lib/foto';
+import { pesanPromo, tautanWhatsApp } from '../lib/whatsapp';
+---
+
+{
+  promo.length > 0 && (
+    <section id="promo" class="mt-24 lg:mt-36" data-promo>
+      <div class="wadah flex items-end justify-between gap-6" data-muncul>
+        <h2 class="judul-bagian max-w-md">Lebih Hemat dengan Promo Terbaik Kami</h2>
+        <div class="flex gap-2">
+          <button type="button" class="tombol tombol-garis !min-h-11 !w-11 !p-0" data-geser="-1">
+            <span class="sr-only">Promo sebelumnya</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="tombol tombol-lime !min-h-11 !w-11 !p-0" data-geser="1">
+            <span class="sr-only">Promo berikutnya</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <ul
+        class="geser mt-8 flex gap-4 overflow-x-auto px-5 lg:px-[max(2.5rem,calc((100vw-84rem)/2+2.5rem))]"
+        style="scroll-padding-inline: 1.25rem"
+        tabindex="0"
+        aria-label="Daftar promo, geser ke samping"
+        data-rel
+      >
+        {promo.map((p) => {
+          const foto = fotoSuasana(p.foto);
+          return (
+            <li class="w-[85%] shrink-0 snap-start sm:w-[26rem]" data-muncul>
+              <a
+                href={tautanWhatsApp(usaha.whatsapp, pesanPromo(usaha.nama, p.judul))}
+                target="_blank"
+                rel="noopener"
+                class="kartu angkat relative flex aspect-[4/3] flex-col justify-between overflow-hidden p-5"
+              >
+                {foto ? (
+                  <Image
+                    src={foto}
+                    alt=""
+                    widths={[420, 640, 840]}
+                    sizes="(min-width: 40rem) 26rem, 85vw"
+                    class="absolute inset-0 h-full w-full object-cover opacity-55"
+                  />
+                ) : (
+                  <div
+                    class="absolute inset-0 bg-[radial-gradient(22rem_14rem_at_85%_10%,rgb(208_242_79/0.16),transparent_70%)]"
+                    aria-hidden="true"
+                  />
+                )}
+                <div class="absolute inset-0 bg-gradient-to-t from-dasar via-dasar/55 to-dasar/10" aria-hidden="true" />
+                <div class="relative flex items-center justify-between gap-3 text-xs">
+                  <span class="inline-flex items-center gap-2 rounded-full border border-garis bg-dasar/60 px-3 py-1.5 font-semibold backdrop-blur">
+                    {p.label}
+                    <span class="size-1.5 rounded-full bg-lime" />
+                  </span>
+                  {p.masaBerlaku && <span class="text-redup">{p.masaBerlaku}</span>}
+                </div>
+                <div class="relative">
+                  <h3 class="max-w-[16rem] text-base leading-snug font-semibold">{p.judul}</h3>
+                  <p class="font-judul mt-2 text-5xl leading-none font-medium text-lime tabular-nums" data-acak>
+                    {p.angka}
+                  </p>
+                  {p.syarat && <p class="mt-2 text-xs text-redup">{p.syarat}</p>}
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )
+}

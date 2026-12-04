@@ -1,0 +1,46 @@
+---
+const langkah = [
+  {
+    judul: 'Pilih mobil',
+    isi: 'Saring menurut kelas dan lihat harga per harinya. Mobil yang Anda lihat, itu yang Anda dapat.',
+  },
+  {
+    judul: 'Chat lewat WhatsApp',
+    isi: 'Kirim tanggal dan lokasi. Kami balas dengan ketersediaan dan total biayanya, tanpa biaya tersembunyi.',
+  },
+  {
+    judul: 'Mobil sampai, Anda jalan',
+    isi: 'Kami antar ke rumah, hotel, atau bandara. Bisa juga dengan sopir kami.',
+  },
+];
+---
+
+<section id="cara-sewa" class="wadah mt-24 lg:mt-36" data-cara-sewa>
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between" data-muncul>
+    <h2 class="judul-bagian">Tiga Langkah Sampai di Jalan</h2>
+    <p class="max-w-sm text-sm leading-relaxed text-redup">
+      Tanpa antre, tanpa formulir panjang. Cukup satu percakapan WhatsApp.
+    </p>
+  </div>
+
+  <div class="relative mt-8 h-px bg-white/15" aria-hidden="true" data-lintasan>
+    <div class="absolute inset-0 origin-left scale-x-0 bg-lime" data-garis></div>
+    <div
+      class="absolute top-1/2 left-0 -mt-1.5 -ml-1.5 size-3 rounded-full bg-lime shadow-[0_0_14px_3px_rgb(208_242_79/0.55)]"
+      data-titik
+    >
+    </div>
+  </div>
+
+  <ol class="mt-6 grid gap-4 md:grid-cols-3">
+    {
+      langkah.map((l, i) => (
+        <li class="kartu langkah p-6" data-langkah>
+          <p class="font-judul text-3xl font-medium text-lime">0{i + 1}</p>
+          <h3 class="mt-4 text-lg font-bold">{l.judul}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-redup">{l.isi}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

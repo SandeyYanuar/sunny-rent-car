@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import FotoMobil from './FotoMobil.astro';
+import { usaha, mobil } from '../data';
+import { fotoSuasana } from '../lib/foto';
+import { pesanUmum, tautanWhatsApp } from '../lib/whatsapp';
+
+const wa = tautanWhatsApp(usaha.whatsapp, pesanUmum(usaha.nama));
+const besar = fotoSuasana('penutup');
+const [satu, dua] = mobil.filter((m) => m.wakilHero);
+---
+
+<section id="tentang" class="wadah mt-24 grid gap-4 lg:mt-36 lg:grid-cols-[1.1fr_1fr]">
+  <div class="kartu relative flex min-h-[22rem] flex-col overflow-hidden p-8 lg:row-span-2 lg:min-h-[30rem]" data-muncul>
+    {
+      besar ? (
+        <Image
+          src={besar}
+          alt=""
+          widths={[480, 768, 1100]}
+          sizes="(min-width: 64rem) 44rem, 100vw"
+          class="absolute inset-0 h-full w-full object-cover opacity-70"
+        />
+      ) : (
+        <div
+          class="absolute inset-0 bg-[radial-gradient(30rem_20rem_at_50%_100%,rgb(208_242_79/0.14),transparent_70%)]"
+          aria-hidden="true"
+        />
+      )
+    }
+    <div class="absolute inset-0 bg-gradient-to-b from-dasar/85 via-dasar/20 to-dasar/70" aria-hidden="true"></div>
+    <h2 class="judul-bagian relative mx-auto max-w-md text-center !text-[clamp(1.5rem,1.1rem+1.6vw,2.125rem)]">
+      Bukan sekadar sewa mobil, tapi awal dari sebuah perjalanan.
+    </h2>
+    <p class="relative mx-auto mt-auto max-w-md text-center text-sm leading-relaxed text-redup">
+      {usaha.nama} melayani sewa mobil harian di {usaha.kota}, dengan sopir atau lepas kunci, untuk urusan kerja,
+      keluarga, maupun acara istimewa.
+    </p>
+  </div>
+
+  <div class="kartu relative flex min-h-[14rem] items-center overflow-hidden p-7" data-muncul>
+    {
+      satu && (
+        <FotoMobil
+          foto={satu.foto}
+          alt=""
+          sizes="20rem"
+          class="absolute bottom-0 -left-[18%] aspect-[16/9] w-[62%] opacity-90"
+        />
+      )
+    }
+    <div class="relative ml-auto w-[55%]">
+      <h3 class="text-xl leading-tight font-bold">Temukan mobil yang pas untuk Anda</h3>
+      <p class="mt-2 text-sm text-redup">Ceritakan kebutuhan Anda, kami carikan mobilnya.</p>
+      <a href={wa} target="_blank" rel="noopener" class="tombol tombol-lime mt-4">
+        Chat WhatsApp
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="kartu relative flex min-h-[14rem] items-end overflow-hidden p-7" data-muncul>
+    {
+      dua && (
+        <FotoMobil
+          foto={dua.foto}
+          alt=""
+          sizes="24rem"
+          class="absolute -right-[8%] bottom-2 aspect-[16/9] w-[70%] opacity-90"
+        />
+      )
+    }
+    <div class="relative">
+      <p class="text-xs text-redup">Pilihan kendaraan</p>
+      <p class="font-judul text-5xl font-medium">{mobil.length}</p>
+    </div>
+  </div>
+</section>

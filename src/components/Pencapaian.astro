@@ -1,0 +1,21 @@
+---
+import { pencapaian } from '../data';
+---
+
+{
+  pencapaian.length > 0 && (
+    <section class="wadah mt-5" aria-label="Pencapaian">
+      <dl class="grid gap-4 sm:grid-cols-3">
+        {pencapaian.map((p) => (
+          <div class="kartu flex flex-col-reverse items-center gap-1 px-6 py-7 text-center" data-muncul>
+            <dt class="text-sm text-redup">{p.label}</dt>
+            <dd class="font-judul text-4xl font-medium sm:text-5xl">
+              <span data-hitung={p.nilai}>{p.nilai.toLocaleString('id-ID')}</span>
+              {p.akhiran}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}

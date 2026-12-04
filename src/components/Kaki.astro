@@ -1,0 +1,61 @@
+---
+import Logo from './Logo.astro';
+import { usaha, promo } from '../data';
+import { pesanUmum, tautanWhatsApp } from '../lib/whatsapp';
+import kredit from '../data/kredit-foto.json';
+
+const wa = tautanWhatsApp(usaha.whatsapp, pesanUmum(usaha.nama));
+const nomorTampil = `+${usaha.whatsapp.slice(0, 2)} ${usaha.whatsapp.slice(2, 5)}-${usaha.whatsapp.slice(5, 9)}-${usaha.whatsapp.slice(9)}`;
+---
+
+<footer class="wadah mt-24 pb-8 lg:mt-32">
+  <div class="kartu grid gap-10 p-7 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr] lg:p-10">
+    <div>
+      <Logo />
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-redup">
+        Rental mobil di {usaha.kota}. Dengan sopir atau lepas kunci, diantar sampai ke tempat Anda.
+      </p>
+      <a href={wa} target="_blank" rel="noopener" class="tombol tombol-lime mt-5">Chat WhatsApp</a>
+    </div>
+
+    <nav aria-label="Tautan cepat">
+      <h2 class="text-sm font-bold">Tautan cepat</h2>
+      <ul class="mt-4 space-y-3 text-sm text-redup">
+        <li><a href="#armada" class="hover:text-teks">Armada</a></li>
+        {promo.length > 0 && <li><a href="#promo" class="hover:text-teks">Promo</a></li>}
+        <li><a href="#cara-sewa" class="hover:text-teks">Cara sewa</a></li>
+        <li><a href="#tentang" class="hover:text-teks">Tentang</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-sm font-bold">Kontak</h2>
+      <ul class="mt-4 space-y-3 text-sm text-redup">
+        <li>
+          WhatsApp: <a href={wa} target="_blank" rel="noopener" class="text-teks hover:text-lime">{nomorTampil}</a>
+        </li>
+        {
+          usaha.instagram && (
+            <li>
+              Instagram:{' '}
+              <a
+                href={`https://www.instagram.com/${usaha.instagram}/`}
+                target="_blank"
+                rel="noopener"
+                class="text-teks hover:text-lime"
+              >
+                @{usaha.instagram}
+              </a>
+            </li>
+          )
+        }
+        {usaha.alamat && <li>{usaha.alamat}</li>}
+        {usaha.jamBuka && <li>{usaha.jamBuka}</li>}
+      </ul>
+    </div>
+  </div>
+  <p class="mt-6 text-center text-xs text-redup">
+    © {new Date().getFullYear()} {usaha.nama} Rental Mobil {usaha.kota}.
+    {kredit.length > 0 && <a href="/kredit-foto" class="ml-2 underline hover:text-teks">Kredit foto</a>}
+  </p>
+</footer>

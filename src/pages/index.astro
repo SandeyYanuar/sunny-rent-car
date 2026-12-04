@@ -1,0 +1,36 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Navigasi from '../components/Navigasi.astro';
+import Hero from '../components/Hero.astro';
+import Pencapaian from '../components/Pencapaian.astro';
+import Armada from '../components/Armada.astro';
+import PromoBagian from '../components/PromoBagian.astro';
+import CaraSewa from '../components/CaraSewa.astro';
+import Penutup from '../components/Penutup.astro';
+import Kaki from '../components/Kaki.astro';
+import { rupiah } from '../lib/format';
+import { usaha, mobil, KELAS, LABEL_KELAS } from '../data';
+
+const kelasAda = KELAS.filter((k) => mobil.some((m) => m.kelas === k)).map((k) => LABEL_KELAS[k]);
+const daftarKelas = kelasAda.length > 1 ? `${kelasAda.slice(0, -1).join(', ')} dan ${kelasAda.at(-1)}` : kelasAda[0];
+
+const judul = `${usaha.nama} | Rental Mobil ${usaha.kota}, Dengan Sopir atau Lepas Kunci`;
+const deskripsi = `Sewa mobil harian di ${usaha.kota} bersama ${usaha.nama}: pilihan ${daftarKelas} mulai ${rupiah(Math.min(...mobil.map((m) => m.hargaPerHari)))} per hari. Dengan sopir atau lepas kunci, diantar ke rumah, hotel, atau bandara. Pesan lewat WhatsApp.`;
+---
+
+<Dasar judul={judul} deskripsi={deskripsi}>
+  <Navigasi />
+  <main id="isi">
+    <Hero />
+    <Pencapaian />
+    <Armada />
+    <PromoBagian />
+    <CaraSewa />
+    <Penutup />
+  </main>
+  <Kaki />
+</Dasar>
+
+<script>
+  import '../scripts/halaman';
+</script>

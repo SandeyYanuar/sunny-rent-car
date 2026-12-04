@@ -1,0 +1,41 @@
+---
+// Penyebutan sumber foto. Wajib ada selama situs memakai foto berlisensi
+// CC BY / CC BY-SA. Daftarnya di src/data/kredit-foto.json; kosongkan ([])
+// setelah semua foto diganti foto sendiri.
+import Dasar from '../layouts/Dasar.astro';
+import Logo from '../components/Logo.astro';
+import kredit from '../data/kredit-foto.json';
+import { usaha } from '../data';
+---
+
+<Dasar judul={`Kredit foto | ${usaha.nama}`} deskripsi={`Sumber dan lisensi foto yang dipakai di situs ${usaha.nama}.`}>
+  <main id="isi" class="wadah max-w-3xl py-12">
+    <Logo />
+    <h1 class="judul-bagian mt-10">Kredit foto</h1>
+    {
+      kredit.length === 0 ? (
+        <p class="mt-4 text-sm text-redup">Semua foto di situs ini milik {usaha.nama}.</p>
+      ) : (
+        <>
+          <p class="mt-4 text-sm leading-relaxed text-redup">
+            Foto mobil berikut berasal dari Wikimedia Commons dan dipakai sesuai lisensinya. Latar tiap foto dihapus dan
+            ukurannya disesuaikan. Foto hasil ubahan tersedia di bawah lisensi yang sama dengan aslinya.
+          </p>
+          <ul class="mt-8 space-y-4">
+            {kredit.map((k) => (
+              <li class="kartu p-5 text-sm">
+                <a href={k.halaman} target="_blank" rel="noopener" class="font-semibold break-words hover:text-lime">
+                  {k.judul}
+                </a>
+                <p class="mt-1 text-redup">
+                  oleh {k.pembuat || 'pembuat tercantum di halaman sumber'} · lisensi {k.lisensi}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+    <p class="mt-10"><a href="/" class="tombol tombol-garis">Kembali ke beranda</a></p>
+  </main>
+</Dasar>
