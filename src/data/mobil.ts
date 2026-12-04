@@ -1,0 +1,52 @@
+// Daftar armada. Menambah satu entri langsung memunculkannya di grid,
+// filter, dan hitungan kendaraan. Harga dalam Rupiah per hari, angka saja.
+import { periksaMobil } from './skema';
+
+export const mobil = periksaMobil([
+  {
+    id: 'destinator',
+    nama: 'Destinator',
+    merek: 'Mitsubishi',
+    kelas: 'suv',
+    jenis: 'SUV 7 kursi',
+    hargaPerHari: 770000,
+    kursi: 7,
+    transmisi: 'Otomatis',
+    foto: 'destinator',
+    wakilHero: true,
+  },
+  {
+    id: 'fronx',
+    nama: 'Fronx',
+    merek: 'Suzuki',
+    kelas: 'suv',
+    jenis: 'SUV kompak',
+    hargaPerHari: 770000,
+    kursi: 5,
+    transmisi: 'Otomatis',
+    foto: 'fronx',
+  },
+  {
+    id: 'jaecoo',
+    nama: 'J7',
+    merek: 'Jaecoo',
+    kelas: 'suv',
+    jenis: 'SUV premium',
+    hargaPerHari: 770000,
+    kursi: 5,
+    transmisi: 'Otomatis',
+    foto: 'jaecoo',
+  },
+  {
+    id: 'avanza',
+    nama: 'Avanza Reborn',
+    merek: 'Toyota',
+    kelas: 'mpv',
+    jenis: 'MPV keluarga',
+    hargaPerHari: 770000,
+    kursi: 7,
+    transmisi: 'Otomatis',
+    foto: 'avanza',
+    wakilHero: true,
+  },
+]);
