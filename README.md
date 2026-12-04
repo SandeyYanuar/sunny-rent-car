@@ -24,7 +24,7 @@ Semua isi ada di `src/data/`. Tampilan tidak perlu disentuh.
 
 Isian yang salah (harga berupa teks, kelas tak dikenal, dua wakil hero di satu kelas) menggagalkan `npm run build` dengan pesan yang menyebut entri dan kolomnya.
 
-Mengganti foto: lihat [PANDUAN-FOTO.md](PANDUAN-FOTO.md).
+Mengganti foto: taruh foto mentah di `foto-mentah/mobil/` dengan nama yang sama dengan kolom `foto` di `mobil.ts`, lalu jalankan `npm run foto`. Latar dihapus otomatis (butuh macOS 14 ke atas).
 
 ## Tayang ke Cloudflare Pages
 
