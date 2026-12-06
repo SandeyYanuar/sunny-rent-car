@@ -8,8 +8,8 @@ import { pesanUmum, tautanWhatsApp } from '../lib/whatsapp';
 const wa = tautanWhatsApp(usaha.whatsapp, pesanUmum(usaha.nama));
 const besar = fotoSuasana('penutup');
 const [satu, dua] = mobil.filter((m) => m.wakilHero);
-// Mobil latar kartu besar: yang belum tampil di dua kartu kecil, bila ada.
-const latar = mobil.find((m) => m !== satu && m !== dua) ?? mobil[0];
+// Mobil latar kartu besar: Alphard, atau yang belum tampil di dua kartu kecil.
+const latar = mobil.find((m) => m.id === 'alphard') ?? mobil.find((m) => m !== satu && m !== dua) ?? mobil[0];
 ---
 
 <section id="tentang" class="wadah mt-24 grid gap-4 lg:mt-36 lg:grid-cols-[1.1fr_1fr]">

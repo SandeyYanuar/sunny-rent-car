@@ -77,7 +77,7 @@ export const mobil = periksaMobil([
     merek: 'Toyota',
     kelas: 'mpv',
     jenis: 'MPV mewah',
-    hargaPerHari: 770000,
+    hargaPerHari: 1200000,
     kursi: 7,
     transmisi: 'Otomatis',
     foto: 'alphard',
