@@ -290,7 +290,6 @@ function kedalaman() {
   if (!hero || !panggung) return;
   const badan = $$('[data-mobil-kelas] > div', panggung); // pembungkus foto tiap mobil
   const cahaya = $('[data-cahaya]', panggung);
-  const judul = $('h1', hero);
 
   gsap.set(badan, { transformPerspective: 1100, transformOrigin: '50% 85%' });
 
@@ -299,10 +298,9 @@ function kedalaman() {
   gsap.from(badan, { x: 110, rotationY: -16, duration: 1.2, ease: 'power3.out' });
   if (cahaya) gsap.from(cahaya, { opacity: 0, scale: 0.6, duration: 1.6, ease: 'power2.out' });
 
-  // Lapisan bergerak beda kecepatan saat digulir (berlaku juga di HP).
+  // Mobil bergerak sedikit saat digulir (berlaku juga di HP). Judul sengaja diam.
   const gulir = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 };
   gsap.to(panggung, { yPercent: 7, scale: 1.05, ease: 'none', scrollTrigger: gulir });
-  if (judul) gsap.to(judul, { yPercent: -14, ease: 'none', scrollTrigger: gulir });
   for (const g of $$('#tentang img'))
     gsap.fromTo(
       g,
@@ -322,7 +320,6 @@ function kedalaman() {
   const geserY = atur(badan, 'y');
   const cahayaX = cahaya ? atur(cahaya, 'x', 1.1) : null;
   const cahayaY = cahaya ? atur(cahaya, 'y', 1.1) : null;
-  const judulX = judul ? atur(judul, 'x', 1) : null;
 
   hero.addEventListener('pointermove', (e) => {
     const k = hero.getBoundingClientRect();
@@ -334,10 +331,9 @@ function kedalaman() {
     geserY(ny * 10);
     cahayaX?.(-nx * 46);
     cahayaY?.(-ny * 22);
-    judulX?.(-nx * 8);
   });
   hero.addEventListener('pointerleave', () => {
-    for (const f of [putarY, putarX, geserX, geserY, cahayaX, cahayaY, judulX]) f?.(0);
+    for (const f of [putarY, putarX, geserX, geserY, cahayaX, cahayaY]) f?.(0);
   });
 
   // Kartu armada miring ke arah kursor; fotonya bergeser sedikit lebih jauh
