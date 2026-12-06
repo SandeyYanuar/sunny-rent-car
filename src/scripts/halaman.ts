@@ -280,6 +280,87 @@ function gerak() {
   }
 }
 
+/* ---------- Kedalaman 3D ---------- */
+// Memberi kesan ruang dari foto datar: mobil di hero miring dan bergeser
+// mengikuti kursor, lapisan bergerak beda kecepatan saat digulir, dan kartu
+// armada miring ke arah kursor. Hanya menggerakkan transform, jadi tetap ringan.
+function kedalaman() {
+  const hero = $('[data-hero]');
+  const panggung = hero && $('.panggung-mobil', hero);
+  if (!hero || !panggung) return;
+  const badan = $$('[data-mobil-kelas] > div', panggung); // pembungkus foto tiap mobil
+  const cahaya = $('[data-cahaya]', panggung);
+  const judul = $('h1', hero);
+
+  gsap.set(badan, { transformPerspective: 1100, transformOrigin: '50% 85%' });
+
+  // Mobil "masuk" saat halaman dibuka. Tanpa mengubah transparansi, supaya
+  // gambar utama tetap langsung terlihat.
+  gsap.from(badan, { x: 110, rotationY: -16, duration: 1.2, ease: 'power3.out' });
+  if (cahaya) gsap.from(cahaya, { opacity: 0, scale: 0.6, duration: 1.6, ease: 'power2.out' });
+
+  // Lapisan bergerak beda kecepatan saat digulir (berlaku juga di HP).
+  const gulir = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 };
+  gsap.to(panggung, { yPercent: 7, scale: 1.05, ease: 'none', scrollTrigger: gulir });
+  if (judul) gsap.to(judul, { yPercent: -14, ease: 'none', scrollTrigger: gulir });
+  for (const g of $$('#tentang img'))
+    gsap.fromTo(
+      g,
+      { xPercent: -5 },
+      { xPercent: 5, ease: 'none', scrollTrigger: { trigger: g, start: 'top bottom', end: 'bottom top', scrub: 0.6 } },
+    );
+
+  // Sisanya hanya untuk perangkat berkursor.
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.documentElement.classList.add('tiga-d');
+
+  const atur = (target: Element | Element[], sifat: string, lama = 0.7) =>
+    gsap.quickTo(target, sifat, { duration: lama, ease: 'power3.out' });
+  const putarY = atur(badan, 'rotationY');
+  const putarX = atur(badan, 'rotationX');
+  const geserX = atur(badan, 'x');
+  const geserY = atur(badan, 'y');
+  const cahayaX = cahaya ? atur(cahaya, 'x', 1.1) : null;
+  const cahayaY = cahaya ? atur(cahaya, 'y', 1.1) : null;
+  const judulX = judul ? atur(judul, 'x', 1) : null;
+
+  hero.addEventListener('pointermove', (e) => {
+    const k = hero.getBoundingClientRect();
+    const nx = ((e.clientX - k.left) / k.width) * 2 - 1; // -1 kiri .. 1 kanan
+    const ny = ((e.clientY - k.top) / k.height) * 2 - 1;
+    putarY(nx * 9);
+    putarX(-ny * 5);
+    geserX(nx * 22);
+    geserY(ny * 10);
+    cahayaX?.(-nx * 46);
+    cahayaY?.(-ny * 22);
+    judulX?.(-nx * 8);
+  });
+  hero.addEventListener('pointerleave', () => {
+    for (const f of [putarY, putarX, geserX, geserY, cahayaX, cahayaY, judulX]) f?.(0);
+  });
+
+  // Kartu armada miring ke arah kursor; fotonya bergeser sedikit lebih jauh
+  // daripada kartunya, sehingga mobil terasa melayang di depan kartu.
+  for (const kartu of $$('.miring')) {
+    const foto = $('img, svg[role="img"]', kartu);
+    gsap.set(kartu, { transformPerspective: 900 });
+    kartu.addEventListener('pointermove', (e) => {
+      const k = kartu.getBoundingClientRect();
+      const px = (e.clientX - k.left) / k.width;
+      const py = (e.clientY - k.top) / k.height;
+      kartu.style.setProperty('--mx', `${px * 100}%`);
+      kartu.style.setProperty('--my', `${py * 100}%`);
+      gsap.to(kartu, { rotationY: (px - 0.5) * 12, rotationX: (0.5 - py) * 9, y: -4, duration: 0.4, ease: 'power2.out' });
+      if (foto) gsap.to(foto, { x: (px - 0.5) * 22, y: (py - 0.5) * 10, scale: 1.07, duration: 0.5, ease: 'power2.out' });
+    });
+    kartu.addEventListener('pointerleave', () => {
+      gsap.to(kartu, { rotationY: 0, rotationX: 0, y: 0, duration: 0.6, ease: 'power3.out' });
+      if (foto) gsap.to(foto, { x: 0, y: 0, scale: 1, duration: 0.6, ease: 'power3.out' });
+    });
+  }
+}
+
 function diam() {
   // Animasi dikurangi: garis progres penuh, semua langkah menyala.
   const cara = $('[data-cara-sewa]');
@@ -297,5 +378,6 @@ promo();
 if (tenang) diam();
 else {
   gerak();
+  kedalaman();
   angkaAcak();
 }

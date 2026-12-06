@@ -192,6 +192,39 @@
   transform: none;
 }
 
+/* Kedalaman 3D: kartu miring mengikuti kursor, dengan kilau di bawah kursor.
+   Kelas .tiga-d dipasang lewat skrip hanya di perangkat berkursor. */
+.miring {
+  position: relative;
+}
+.miring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    20rem circle at var(--mx, 50%) var(--my, 50%),
+    rgb(208 242 79 / 0.13),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.tiga-d .miring {
+  transition: border-color 0.3s ease; /* transform dipegang skrip */
+  will-change: transform;
+}
+@media (hover: hover) {
+  .tiga-d .miring:hover {
+    transform: none;
+    border-color: rgb(208 242 79 / 0.4);
+  }
+  .tiga-d .miring:hover::after {
+    opacity: 1;
+  }
+}
+
 /* Kartu langkah menyala saat garis progres mencapainya */
 .langkah {
   opacity: 0.38;
