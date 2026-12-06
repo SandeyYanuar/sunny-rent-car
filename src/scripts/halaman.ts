@@ -301,12 +301,6 @@ function kedalaman() {
   // Mobil bergerak sedikit saat digulir (berlaku juga di HP). Judul sengaja diam.
   const gulir = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 };
   gsap.to(panggung, { yPercent: 7, scale: 1.05, ease: 'none', scrollTrigger: gulir });
-  for (const g of $$('#tentang img'))
-    gsap.fromTo(
-      g,
-      { xPercent: -5 },
-      { xPercent: 5, ease: 'none', scrollTrigger: { trigger: g, start: 'top bottom', end: 'bottom top', scrub: 0.6 } },
-    );
 
   // Sisanya hanya untuk perangkat berkursor.
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;

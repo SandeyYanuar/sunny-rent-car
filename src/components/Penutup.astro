@@ -8,6 +8,8 @@ import { pesanUmum, tautanWhatsApp } from '../lib/whatsapp';
 const wa = tautanWhatsApp(usaha.whatsapp, pesanUmum(usaha.nama));
 const besar = fotoSuasana('penutup');
 const [satu, dua] = mobil.filter((m) => m.wakilHero);
+// Mobil latar kartu besar: yang belum tampil di dua kartu kecil, bila ada.
+const latar = mobil.find((m) => m !== satu && m !== dua) ?? mobil[0];
 ---
 
 <section id="tentang" class="wadah mt-24 grid gap-4 lg:mt-36 lg:grid-cols-[1.1fr_1fr]">
@@ -22,35 +24,65 @@ const [satu, dua] = mobil.filter((m) => m.wakilHero);
           class="absolute inset-0 h-full w-full object-cover opacity-70"
         />
       ) : (
-        <div
-          class="absolute inset-0 bg-[radial-gradient(30rem_20rem_at_50%_100%,rgb(208_242_79/0.14),transparent_70%)]"
-          aria-hidden="true"
-        />
+        <div class="absolute inset-0" aria-hidden="true">
+          {/* Suasana garasi: sorot dari atas, lantai mengilap, mobil armada di tengah */}
+          <div class="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_58%,rgb(255_255_255/0.09),transparent_70%)]" />
+          <div class="absolute inset-x-0 bottom-0 h-[42%] bg-[linear-gradient(to_top,rgb(208_242_79/0.07),transparent)]" />
+        </div>
       )
     }
-    <div class="absolute inset-0 bg-gradient-to-b from-dasar/85 via-dasar/20 to-dasar/70" aria-hidden="true"></div>
+    <div
+      class:list={[
+        'absolute inset-0',
+        besar
+          ? 'bg-gradient-to-b from-dasar/85 via-dasar/20 to-dasar/70'
+          : 'bg-[linear-gradient(to_bottom,var(--color-dasar)_0%,transparent_30%,transparent_72%,var(--color-dasar)_100%)] opacity-80',
+      ]}
+      aria-hidden="true"
+    >
+    </div>
     <h2 class="judul-bagian relative mx-auto max-w-md text-center !text-[clamp(1.5rem,1.1rem+1.6vw,2.125rem)]">
       Bukan sekadar sewa mobil, tapi awal dari sebuah perjalanan.
     </h2>
+    {
+      !besar && latar && (
+        <div class="relative mx-auto my-auto w-full max-w-[32rem] py-3">
+          <FotoMobil
+            foto={latar.foto}
+            alt=""
+            sizes="(min-width: 64rem) 32rem, 90vw"
+            widths={[480, 768, 1080]}
+            class="aspect-[16/9] w-full"
+          />
+          <div
+            class="absolute inset-x-0 bottom-[calc(0.75rem+5%)] h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+            aria-hidden="true"
+          />
+        </div>
+      )
+    }
     <p class="relative mx-auto mt-auto max-w-md text-center text-sm leading-relaxed text-redup">
       {usaha.nama} melayani sewa mobil harian di {usaha.kota}, dengan sopir atau lepas kunci, untuk urusan kerja,
       keluarga, maupun acara istimewa.
     </p>
   </div>
 
-  <div class="kartu relative flex min-h-[14rem] items-center overflow-hidden p-7" data-muncul>
+  <div
+    class="kartu relative flex min-h-[14rem] flex-col gap-2 overflow-hidden p-7 sm:flex-row sm:items-center"
+    data-muncul
+  >
     {
       satu && (
         <FotoMobil
           foto={satu.foto}
           alt=""
           sizes="20rem"
-          class="absolute bottom-0 -left-[18%] aspect-[16/9] w-[62%] opacity-90"
+          class="mx-auto aspect-[16/9] w-[78%] sm:absolute sm:bottom-[6%] sm:left-[3%] sm:mx-0 sm:w-[46%]"
         />
       )
     }
-    <div class="relative ml-auto w-[55%]">
-      <h3 class="text-xl leading-tight font-bold">Temukan mobil yang pas untuk Anda</h3>
+    <div class="relative sm:ml-auto sm:w-[47%]">
+      <h3 class="text-lg leading-tight font-bold sm:text-xl">Temukan mobil yang pas untuk Anda</h3>
       <p class="mt-2 text-sm text-redup">Ceritakan kebutuhan Anda, kami carikan mobilnya.</p>
       <a href={wa} target="_blank" rel="noopener" class="tombol tombol-lime mt-4">
         Chat WhatsApp
@@ -68,7 +100,7 @@ const [satu, dua] = mobil.filter((m) => m.wakilHero);
           foto={dua.foto}
           alt=""
           sizes="24rem"
-          class="absolute -right-[8%] bottom-2 aspect-[16/9] w-[70%] opacity-90"
+          class="absolute right-[3%] bottom-[6%] aspect-[16/9] w-[58%]"
         />
       )
     }
